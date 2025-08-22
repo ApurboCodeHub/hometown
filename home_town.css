@@ -1,0 +1,172 @@
+/* Reset some default spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    margin: 0;
+    background-color: #fdf6f0; /* page background */
+    font-family: monospace, Arial, sans-serif;
+    font-size: large;
+}
+
+/* Styling Content Section */
+.content {
+    /* margin-left: 250px; !* space for sidebar *! */
+    padding: 0 40px 0 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Section Styling */
+section {
+    /* min-height: 100vh; !* each section full screen *! */
+    width: 100%;
+    border-bottom: 1px solid #ddd;
+    text-align: justify;
+    font-size: large;
+    margin: 0 0 15px 0;
+    padding: 20px;
+    background: #ffffff;
+    border-left: 5px solid #2c3e50;
+    border-right: 5px solid #2c3e50;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+/* Active Section Highlight */
+section.active {
+    border-left: 5px solid #e67e22;
+    border-right: 5px solid #e67e22;
+}
+
+/* Section Title */
+section h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    color: #2c3e50;
+    transition: all 0.3s ease;
+}
+
+/* Active Section Title */
+section.active h1 {
+    color: #e67e22; /* highlight for active section */
+    font-size: x-large; /* slightly larger when active */
+}
+
+/* Section List Styling */
+section ul {
+    margin-left: 50px;
+    margin-bottom: 10px;
+    list-style-type: none;
+}
+
+/* Section Gallery */
+.gallery {
+    margin-top: 15px;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    display: flex;          /* always flex */
+    opacity: 1;             /* hidden initially (but visually collapsed) */
+    max-height: 0;          /* collapsed */
+    overflow: hidden;       /* hide content when collapsed */
+    transform: scale(0.95); /* slight shrink */
+    transition: all 0.5s ease;
+}
+
+/* Show Gallery on Active Section */
+section.active .gallery {
+    opacity: 1;
+    max-height: 1000px;    /* large enough to show content */
+    transform: scale(1);   /* normal size */
+}
+
+/* Gallery Items */
+.gallery-item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+    border: 5px solid #3498db;
+    width: 350px;
+    height: 200px;
+    flex-shrink: 0;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+/* Hover Effect on Image */
+.gallery-item:hover img {
+    transform: scale(1.05);
+}
+
+/* Caption Overlay */
+.gallery-item .caption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    background: rgba(52, 73, 94, 0.8);
+    color: #fff;
+    font-size: 15px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(100%);
+    transition: all 0.3s ease;
+    border-radius: 0 0 6px 6px;
+}
+
+/* Hover effect for caption */
+.gallery-item:hover .caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Area Styling */
+section h2 {
+    font-size: large;
+    margin-bottom: 15px;
+    color: #d35400;
+}
+
+/* Area Lists Container */
+.area-lists {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+/* Individual List Block */
+.list-block {
+    flex: 1 1 200px;
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+/* List Block Title */
+.list-block h3 {
+    color: #e67e22;
+    margin-bottom: 10px;
+}
+
+/* List Block Items */
+.list-block ul {
+    list-style: disc;
+    margin-left: 20px;
+    line-height: 1.8;
+}
